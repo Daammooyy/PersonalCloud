@@ -60,3 +60,12 @@ cat << 'EOF' > ~/projects/cloud_bot/README.md
 EOF
 
 cd ~/projects/cloud_bot && git add README.md && git commit -m "Docs: update README with full feature overview and command reference" && git push
+   - `BOT_TOKEN` - токен вашего бота от `@BotFather`
+   - `ALLOWED_USER_ID` - ваш цифровой ID в Telegram
+
+2. Клонируйте репозиторий и запустите контейнеры:
+   ```bash
+   git clone https://github.com
+   cd PersonalCloud
+   docker compose up -d --build
+   ```
