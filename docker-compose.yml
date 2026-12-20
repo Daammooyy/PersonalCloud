@@ -1,0 +1,26 @@
+services:
+  bot:
+    build: .
+    container_name: cloud_bot
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - .env
+    environment:
+      - BOT_PROXY=socks5://127.0.0.1:10808
+    volumes:
+      - /home/adminbase/cloud_storage:/app/storage
+    mem_limit: 256m
+    cpus: "0.5"
+
+  filebrowser:
+    image: filebrowser/filebrowser:latest
+    container_name: cloud_web
+    restart: unless-stopped
+    ports:
+      - "100.69.239.0:8080:80"
+    volumes:
+      - /home/adminbase/cloud_storage:/srv
+      - /home/adminbase/cloud_web_config:/config
+      - /home/adminbase/cloud_web_config:/database
+    mem_limit: 128m
