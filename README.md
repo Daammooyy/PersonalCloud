@@ -1,4 +1,3 @@
-cat << 'EOF' > ~/projects/cloud_bot/README.md
 # Personal Telegram Cloud & Web Vault
 
 Приватное облачное хранилище на базе Telegram-бота (`aiogram 3`), Docker и веб-проводника FileBrowser. Позволяет сохранять заметки и медиафайлы напрямую на домашний сервер без передачи доступа к личному аккаунту Telegram.
